@@ -909,3 +909,198 @@ justify-content: center;
         flex-wrap: wrap;
     }
 }
+
+
+
+
+/* =====================================
+   RESPONSIVIDADE DO SISTEMA RELG
+   ===================================== */
+
+@media (max-width: 768px) {
+
+    /* CABEÇALHO */
+
+    .header-main {
+        padding: 15px 10px;
+    }
+
+    .header-content {
+        width: 100%;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-logo {
+        justify-content: center;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .nav-logo img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .nav-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+        display: inline-block;
+        padding: 8px;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+
+    .main-content {
+        width: 96%;
+        margin: 12px auto;
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    /* PESQUISA */
+
+    .form-pesquisa {
+        width: 100%;
+    }
+
+    .input-pesquisa {
+        min-width: 0;
+        font-size: 14px;
+    }
+
+    .botao-pesquisa {
+        padding: 8px 12px;
+    }
+
+    /* TABELAS */
+
+    .tabela-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabela-container table {
+        min-width: 650px;
+    }
+
+    thead th,
+    td {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .imagem-produto-tabela {
+        width: 55px;
+    }
+
+    .botao-acao {
+        font-size: 1.1rem;
+        padding: 5px 8px;
+    }
+
+    /* PRODUTOS */
+
+    .produtos-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card-produto {
+        width: 100%;
+    }
+
+    /* DASHBOARD */
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-card-title {
+        font-size: 16px;
+    }
+
+    .dashboard-card-value {
+        font-size: 30px;
+    }
+
+    /* LOGIN */
+
+    .card-login {
+        width: 100%;
+        max-width: 400px;
+        padding: 20px;
+    }
+
+    .input-form,
+    .botao-form {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+        text-align: center;
+        padding: 15px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 480px) {
+
+    .nav-logo {
+        font-size: 12px;
+    }
+
+    .nav-logo img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .nav-links {
+        gap: 5px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 7px 5px;
+    }
+
+    .main-content {
+        width: 98%;
+        padding: 10px;
+    }
+
+    .home-landingpage-titulo {
+        font-size: 36px;
+    }
+
+    .home-landingpage-imagem-texto h2 {
+        font-size: 25px;
+    }
+
+    .home-landingpage-avaliacao {
+        gap: 18px;
+    }
+}
