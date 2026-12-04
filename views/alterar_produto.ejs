@@ -1,0 +1,52 @@
+<div class="card-login">
+<h1 class="card-title">Alterar Produto</h1>
+<form action="/produtos/alterar/<%= produto.id_produto %>" method="post"
+
+class="form-login">
+
+<label for="nome_produto" class="label">Nome do Produto:</label>
+<input type="text" id="nome_produto" name="nome_produto"
+
+value="<%= produto.nome_produto %>" class="input-form" required>
+
+<label for="estoque" class="label">Estoque:</label>
+<input type="number" id="estoque" name="estoque" value="<%= produto.estoque %>" class="input-form">
+
+<label for="nome" class="label">Estoque Mínimo: </label>
+<input type="number" id="estoque_minimo" name="estoque_minimo" value="<%= produto.estoque_minimo %>" class="input-form" required>
+
+<label for="autor" class="label">Autor:</label>
+<input type="text" id="autor" name="autor" class="input-form" value="<%= produto.autor %>">
+
+
+
+<label for="data_vencimento" class="label">Fim do emprestimo:</label>
+<input type="date" id="data_vencimento" name="data_vencimento"
+
+value="<%= produto.data_vencimento ?
+
+produto.data_vencimento.toISOString().split('T')[0] : '' %>" class="input-form">
+
+<label for="imagem" class="label">Imagem (URL):</label>
+<input type="text" id="imagem" name="imagem" value="<%= produto.imagem %>"
+
+class="input-form">
+
+<label for="categoria" class="label">Categoria:</label>
+<select id="categoria" name="id_categoria" class="input-form">
+<% categorias.forEach(categoria => { %>
+<option value="<%= categoria.id_categoria %>"
+<%= categoria.id_categoria === produto.id_categoria ? 'selected' : '' %>>
+<%= categoria.nome %>
+</option>
+<% }) %>
+</select>
+
+<button type="submit" class="botao-form botao-cadastrar">
+Salvar
+</button>
+
+<a href="/produtos/listar" class="link-claro">Voltar para lista de produtos</a>
+
+</form>
+</div>

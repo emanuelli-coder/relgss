@@ -1,0 +1,226 @@
+<!-- Importa a biblioteca Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+  .dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dashboard-card {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    background-color: #f7f3e9;
+    border: 1px solid #d4c0a5;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .chart-card {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 400px;
+    box-sizing: border-box;
+    position: relative;
+  }
+
+  .chart-card canvas {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 300px !important;
+  }
+
+  .tabela-container {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #f7f3e9;
+    border: 1px solid #d4c0a5;
+    border-radius: 8px;
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .tabela-container table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+  }
+
+  .tabela-container th,
+  .tabela-container td {
+    padding: 12px 10px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    word-wrap: break-word;
+  }
+
+  .tabela-container td:nth-child(5) {
+    white-space: nowrap;
+  }
+</style>
+<main>
+  <h1>Painel</h1>
+
+  <% if (mensagem) { %>
+    <p><%= mensagem %></p>
+  <% } %>
+ </main>
+  <div class="dashboard-grid">
+    <div class="dashboard-card">
+      <div class="dashboard-card-title">Total de Produtos em Estoque</div>
+      <div class="dashboard-card-value"><%= data.totalEstoque %></div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="dashboard-card-title">Total de Categorias</div>
+      <div class="dashboard-card-value"><%= data.totalCategorias %></div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="dashboard-card-title">Quantidade de Autores</div>
+      <div class="dashboard-card-value"><%= data.autores %></div>
+    </div>
+
+    <div class="dashboard-card">
+      <div class="dashboard-card-title">Produtos Abaixo do Estoque Mínimo</div>
+      <div class="dashboard-card-value"><%= data.produtosAbaixoMinimo %></div>
+    </div>
+
+    <div class="dashboard-card chart-card">
+        <div class="dashboard-card-title">
+            Categorias Em Estoque
+        </div>
+        <canvas id="categoriaChart"></canvas>
+    </div>
+
+    <div class="dashboard-card chart-card">
+        <div class="dashboard-card-title">
+            Estoque por Produto
+        </div>
+        <canvas id="produtoChart"></canvas>
+    </div>
+
+
+    <div class="tabela-container">
+      <h2>Produtos Abaixo do Estoque Mínimo</h2>
+      <table>
+  <thead>
+ <tr>
+    <th style="width: 8%;">ID</th>
+    <th style="width: 18%;">Nome</th>
+    <th style="width: 12%;">Estoque</th>
+    <th style="width: 18%;">Estoque Mínimo</th>
+    <th style="width: 12%;">Imagem</th>
+    <th style="width: 16%;">Categoria</th>
+</tr>
+  </thead>
+        
+<tbody>
+    <% if (data.produtosAbaixoMinimoList && data.produtosAbaixoMinimoList.length > 0) { %>
+        <% data.produtosAbaixoMinimoList.forEach(produto => { %>
+            <tr>
+                <td><%= produto.id_produto %></td>
+                <td><%= produto.nome_produto %></td>
+                <td><%= produto.estoque %></td>
+                <td><%= produto.estoque_minimo %></td>
+
+                <td>
+                    <img src="<%= produto.imagem %>"
+                         alt="Produto"
+                         style="width: 3rem; height: 3rem; object-fit: cover;">
+                </td>
+
+                <td><%= produto.nome_categoria %></td>
+            </tr>
+        <% }) %>
+    <% } else { %>
+        <tr>
+            <td colspan="6" style="text-align: center;">
+                Nenhum produto abaixo do estoque mínimo.
+            </td>
+        </tr>
+    <% } %>
+</tbody>
+
+      </table>
+    </div>
+  </div>
+
+
+  <script>
+    const dadosCategorias = {
+        labels: <%- JSON.stringify(data.categorias.labels) %>,
+        datasets: [{
+            data: <%- JSON.stringify(data.categorias.values) %>,
+            backgroundColor: [
+                'red',
+                'blue',
+                'green',
+                'orange',
+                'purple'
+            ]
+        }]
+    };
+
+    const dadosProdutos = {
+        labels: <%- JSON.stringify(data.produtos.labels) %>,
+        datasets: [{
+                    data: <%- JSON.stringify(data.produtos.values) %>,
+                    backgroundColor: 'rgba(139, 94, 60, 0.8)'
+       
+        }]
+    };
+
+    const configCategoria = {
+        type:'bar',
+        data: dadosCategorias,
+        options: {
+            responsive:true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    };
+
+
+
+     const configProduto = {
+        type:'bar',
+        data: dadosProdutos,
+        options: {
+            responsive:true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    };
+
+    new Chart(
+        document.getElementById('categoriaChart'),
+        configCategoria
+    );
+
+    new Chart(
+        document.getElementById('produtoChart'),
+        configProduto
+    );
+  </script>
+

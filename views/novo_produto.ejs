@@ -1,0 +1,38 @@
+<div class="card-login">
+    <h1 class="card-title">Cadastro de produto</h1>
+    <form action="/produtos/cadastro" method="post" class="form-login">
+    <label for="nome" class="label">Nome do Produto: </label>
+    <input type="text" id="nome" name="nome" class="input-form" required>
+
+    <label for="nome" class="label">Estoque: </label>
+    <input type="number" id="estoque" name="estoque" class="input-form" required>
+
+    <label for="nome" class="label">Estoque Mínimo: </label>
+    <input type="number" id="estoque_minimo" name="estoque_minimo" class="input-form" required>
+    
+    <label for="nome_autor" class="label">Autor</label>
+    <input type="text" id="nome_autor" name="autor" class="input-form">
+
+
+    <label for="data_vencimento" class="label">Fim do emprestimo: </label>
+    <input id="data_vencimento" type="date" name="data_vencimento" class="input-form">
+
+    <label for="iamgem" class="label">Imagem (URL): </label>
+    <input type="text" id="imagem" name="imagem" class="input-form">
+
+    <label for="categoria" class="label">Categoria: </label>
+    <select name="id_categoria" id="categoria" class="input-form" required>
+
+        <% categorias.forEach(categoria => { %>
+            <option value="<%= categoria.id_categoria %>">
+                <%= categoria.nome %>
+            </option>
+            <% }) %>
+    </select>
+
+    <button type="submit" class="botao-form botao-cadastrar">
+        Cadastrar
+    </button>
+    <a href="/produtos/listar" class="link-claro">Voltar</a>
+    </form>
+</div>
