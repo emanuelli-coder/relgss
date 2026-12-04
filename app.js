@@ -11,9 +11,9 @@ const expressLayouts = require('express-ejs-layouts');
 const app = express();
 const port = 3000;
 //
-const session = require('express-session');
+
 const PgStore = require('connect-pg-simple')(session);
-const bd = require('../conexao');
+const bd = require('./conexao');
 
 app.set('trust proxy', 1);
 
