@@ -10,6 +10,30 @@ const expressLayouts = require('express-ejs-layouts');
 
 const app = express();
 const port = 3000;
+//
+const session = require('express-session');
+const PgStore = require('connect-pg-simple')(session);
+const bd = require('../conexao');
+
+app.set('trust proxy', 1);
+
+app.use(session({
+  store: new PgStore({
+    pool: bd,
+    tableName: 'session',
+    pruneSessionInterval: false
+  }),
+  secret: process.env.SESSION_KEY,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    maxAge: 900000,
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.VERCEL === '1'
+  }
+}));
+
 
 // Definir o layout padrão
 app.use(expressLayouts);
@@ -67,6 +91,14 @@ app.get('/', (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Servidor executando em: http://localhost:${port}`);
-});
+//app.listen(port, () => {
+  //console.log(`Servidor executando em: http://localhost:${port}`);
+//});
+
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`Servidor executando em: http://localhost:${port}`);
+  });
+}
+
+module.exports = app;
