@@ -1,7 +1,7 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
-const bd = new Pool({
+const pool = new Pool({
    host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
   database: process.env.DB_NAME,
@@ -11,4 +11,4 @@ const bd = new Pool({
   max: 3
 });
 
-module.exports = bd;
+module.exports = pool;
